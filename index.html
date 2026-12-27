@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc"><meta name="description" content="Ali Doc — Create. Edit. Download.">
+  <title>Ali Doc — Create. Edit. Download.</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+</head>
+<body>
+  <div id="toast" class="toast" role="status"></div>
+  <section id="authView" class="auth-shell">
+    <div class="auth-brand"><div class="brand-mark">A<span>✦</span></div><div><b>Ali Doc</b><small>Create. Edit. Download.</small></div></div>
+    <div class="auth-card">
+      <div class="auth-intro"><span class="eyebrow">DOCUMENT WORKSPACE</span><h1 id="authHeading">Welcome back</h1><p id="authSub">Sign in to continue to your documents.</p></div>
+      <form id="loginForm" class="auth-form">
+        <label>Email address<input id="loginEmail" type="email" placeholder="you@example.com" required></label>
+        <label>Password<input id="loginPassword" type="password" placeholder="Enter your password" required></label>
+        <div class="auth-row"><label class="check-label"><input id="rememberMe" type="checkbox"> Remember me</label><button type="button" class="text-button" id="forgotBtn">Forgot password?</button></div>
+        <button class="primary-btn full" type="submit">Sign in <span>→</span></button>
+      </form>
+      <form id="signupForm" class="auth-form hidden">
+        <label>Full name<input id="signupName" placeholder="Your name" required></label>
+        <label>Email address<input id="signupEmail" type="email" placeholder="you@example.com" required></label>
+        <label>Password<input id="signupPassword" type="password" minlength="6" placeholder="At least 6 characters" required></label>
+        <label>Confirm password<input id="signupConfirm" type="password" minlength="6" placeholder="Repeat password" required></label>
+        <button class="primary-btn full" type="submit">Create account <span>→</span></button>
+      </form>
+      <p class="auth-switch"><span id="switchText">New to Ali Doc?</span> <button id="switchAuth" class="text-button">Create an account</button></p>
+      <p class="auth-note">Prototype mode: accounts are stored only in this browser. Cloud authentication will be connected in the final stage.</p>
+    </div>
+    <div class="auth-foot">© 2026 Ali Doc. All rights reserved.</div>
+  </section>
+
+  <div id="appView" class="app-shell hidden">
+    <header class="topbar">
+      <a class="brand" href="#" id="homeBrand"><div class="brand-mark">A<span>✦</span></div><div><b>Ali Doc</b><small>Create. Edit. Download.</small></div></a>
+      <div class="top-actions"><span id="userLabel" class="user-label"></span><button id="adminNav" class="quiet-btn hidden">Admin Panel</button><button id="logoutBtn" class="avatar-btn" title="Sign out">↗</button></div>
+    </header>
+    <main class="workspace">
+      <section id="homePage">
+        <div class="welcome-row"><div><span class="eyebrow">YOUR DOCUMENT WORKSPACE</span><h1>Make documents <em>work for you.</em></h1><p>Choose a document, fill in your details, and download your finished file.</p></div><button id="openAdminHero" class="primary-btn hidden">＋ Upload document</button></div>
+        <div class="section-head"><div><h2>Document templates</h2><p>Choose a template to get started.</p></div><div class="search-wrap">⌕ <input id="templateSearch" placeholder="Search templates"></div></div>
+        <div id="templateGrid" class="template-grid"><div class="empty-state"><div class="empty-icon">▤</div><h3>No templates yet</h3><p>Published documents will appear here.</p></div></div>
+        <div class="privacy-strip"><span>⌑</span><div><b>Your information stays yours</b><p>Form values are used to create your download and are not saved to shared templates.</p></div></div>
+      </section>
+
+      <section id="adminPage" class="hidden">
+        <div class="page-heading"><div><button class="back-link" data-page="home">← Dashboard</button><span class="eyebrow">WORKSPACE MANAGEMENT</span><h1>Admin panel</h1><p>Upload original documents and configure reusable form fields.</p></div></div>
+        <div class="admin-layout">
+          <div class="panel-card upload-card"><div class="panel-title"><span class="step-number">01</span><div><h2>Upload a document</h2><p>PDF files are supported in this first release.</p></div></div>
+            <label class="upload-zone" for="pdfUpload"><span class="upload-icon">↑</span><b>Choose a PDF file</b><small>or drag and drop it here</small><input id="pdfUpload" type="file" accept="application/pdf,.pdf"></label>
+            <label>Template name<input id="templateName" placeholder="e.g. Job Application Form"></label>
+            <label>Category<select id="templateCategory"><option>General</option><option>Employment</option><option>Education</option><option>Government</option><option>Business</option><option>Personal</option></select></label>
+            <div id="uploadFileName" class="file-chip hidden"></div>
+            <button id="startMapping" class="primary-btn full" disabled>Continue to field mapping →</button>
+          </div>
+          <div class="panel-card admin-help"><div class="help-icon">✦</div><h3>One-time setup</h3><p>Upload your blank PDF, draw boxes over the areas users need to fill, then publish it. Everyone receives the same original document and field layout.</p><ul><li>Move and resize mapped fields</li><li>Choose text, number, date, dropdown or checkbox</li><li>Publish reusable templates</li></ul></div>
+        </div>
+        <div class="panel-card template-admin-card"><div class="section-head"><div><h2>Published templates</h2><p>Manage the documents available to users.</p></div></div><div id="adminTemplateList" class="admin-template-list"></div></div>
+      </section>
+
+      <section id="editorPage" class="hidden">
+        <div class="editor-top"><button class="back-link" data-page="home">← All templates</button><div class="editor-title"><span class="eyebrow" id="editorMode">DOCUMENT EDITOR</span><h1 id="editorName">Document</h1></div><div class="editor-actions"><button id="zoomOut" class="icon-btn" title="Zoom out">−</button><span id="zoomLabel">100%</span><button id="zoomIn" class="icon-btn" title="Zoom in">＋</button><button id="fitPage" class="quiet-btn">Fit page</button><button id="downloadPng" class="quiet-btn">↓ PNG</button><button id="downloadPdf" class="primary-btn">↓ Download PDF</button></div></div>
+        <div class="editor-layout">
+          <aside class="fields-panel"><div class="fields-heading"><div><h2 id="fieldsHeading">Your information</h2><p id="fieldsSub">Fill in the fields below.</p></div><span class="field-count" id="fieldCount">0 fields</span></div><div id="fieldList" class="field-list"><div class="empty-fields">No fields configured yet.</div></div><div id="mappingTools" class="mapping-tools hidden"><div class="mapping-tip">Click and drag on the PDF to draw a field box.</div><button id="addFieldBtn" class="secondary-btn full">＋ Add field manually</button><button id="saveTemplateBtn" class="primary-btn full">Save & publish template</button></div><div id="randomTools" class="random-tools hidden"><button id="randomAllBtn" class="secondary-btn full">⟳ Randomize all</button></div></aside>
+          <div class="pdf-stage"><div class="pdf-toolbar"><div class="page-control"><button id="prevPage" class="icon-btn">‹</button><span>Page <b id="pageNum">1</b> of <b id="pageTotal">1</b></span><button id="nextPage" class="icon-btn">›</button></div><span class="pdf-hint" id="pdfHint">Preview updates as you type</span></div><div id="pdfViewport" class="pdf-viewport"><div id="pdfPageWrap" class="pdf-page-wrap"><canvas id="pdfCanvas"></canvas><div id="fieldOverlay" class="field-overlay"></div></div></div></div>
+        </div>
+      </section>
+    </main>
+    <footer class="app-footer"><span>Ali Doc</span><span>Simple documents. Smarter workflows.</span></footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
