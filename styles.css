@@ -266,3 +266,16 @@
 .app-footer{display:flex;align-items:center;justify-content:space-between}
 .app-footer .footer-brand{font-weight:800;color:var(--ink);font-size:14px}
 .app-footer .footer-tagline{font-size:11px;color:var(--muted)}
+
+
+/* Saved Fields gets its own separate card below the Mapped Fields card. */
+.fields-panel.admin-mapping .saved-fields-card{display:block;flex:0 0 auto;width:100%;margin:0;padding:0 10px 10px;border:1px solid #e2e4f0;border-radius:12px;background:#fff;box-shadow:0 3px 12px rgba(38,43,70,.035)}
+.fields-panel.admin-mapping .saved-fields-card .saved-fields-heading{display:block;margin:0 -10px 8px;padding:12px 12px 9px;border-bottom:1px solid #ececf5;background:#fafaff;border-radius:12px 12px 0 0;color:#30384b;font-size:12px;font-weight:800;letter-spacing:.02em}
+.fields-panel.admin-mapping .saved-fields-card #savedFieldList{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;width:100%;max-height:none;overflow:visible;padding:0;margin:0}
+.fields-panel.admin-mapping .saved-fields-card #savedFieldList .empty-fields{display:block;margin:0;padding:14px 9px;border:1px dashed #e1e2ec;border-radius:8px;background:#fafaff;color:#858ba0;text-align:center;font-size:10px}
+.fields-panel.admin-mapping .saved-fields-card #savedFieldList .field-control.mapped-field-item{display:block;width:100%;padding:0;border:1px solid #e7e8f0;border-radius:9px;background:#fff}
+.fields-panel.admin-mapping .saved-fields-card #savedFieldList .mapped-field-summary{display:flex;align-items:center;gap:9px;min-height:38px;padding:5px 8px}
+.fields-panel.admin-mapping .saved-fields-card #savedFieldList .mapped-field-name{flex:1;min-width:0;font-size:11px;font-weight:650;color:#30384b;overflow-wrap:anywhere}
+.fields-panel.admin-mapping .saved-fields-card #savedFieldList .mapped-field-actions{display:flex;align-items:center;gap:5px}
+.fields-panel.admin-mapping .saved-fields-card #savedFieldList .mapped-field-actions button{width:27px;height:27px;display:grid;place-items:center;padding:0;border:1px solid #e5e6ef;border-radius:7px;background:#fff;font-size:14px;cursor:pointer}
+.fields-panel.admin-mapping .saved-fields-card #savedFieldList .empty-fields{display:none}
