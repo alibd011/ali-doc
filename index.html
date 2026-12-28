@@ -7,6 +7,9 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 </head>
 <body>
@@ -20,6 +23,7 @@
         <label>Password<input id="loginPassword" type="password" placeholder="Enter your password" required></label>
         <div class="auth-row"><label class="check-label"><input id="rememberMe" type="checkbox"> Remember me</label><button type="button" class="text-button" id="forgotBtn">Forgot password?</button></div>
         <button class="primary-btn full" type="submit">Sign in <span>→</span></button>
+        <button class="quiet-btn full" type="button" data-google-login>Continue with Google</button>
       </form>
       <form id="signupForm" class="auth-form hidden">
         <label>Full name<input id="signupName" placeholder="Your name" required></label>
@@ -27,9 +31,10 @@
         <label>Password<input id="signupPassword" type="password" minlength="6" placeholder="At least 6 characters" required></label>
         <label>Confirm password<input id="signupConfirm" type="password" minlength="6" placeholder="Repeat password" required></label>
         <button class="primary-btn full" type="submit">Create account <span>→</span></button>
+        <button class="quiet-btn full" type="button" data-google-login>Continue with Google</button>
       </form>
       <p class="auth-switch"><span id="switchText">New to Ali Doc?</span> <button id="switchAuth" class="text-button">Create an account</button></p>
-      <p class="auth-note">Prototype mode: accounts are stored only in this browser. Cloud authentication will be connected in the final stage.</p>
+      <p class="auth-note">Secure sign-in powered by Firebase Authentication.</p>
     </div>
     <div class="auth-foot">© 2026 Ali Doc. All rights reserved.</div>
   </section>
