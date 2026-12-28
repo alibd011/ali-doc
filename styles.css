@@ -153,3 +153,12 @@
  .fields-panel.admin-mapping .mapped-fields-card{max-height:none}
  .fields-panel.admin-mapping .mapped-fields-card .field-list{max-height:none;overflow:visible}
 }
+
+
+/* Keep New Field and Publish side by side above the mapped-field list. */
+.mapped-action-row{display:none;grid-template-columns:1fr 1fr;gap:8px;margin:12px 12px 0}
+.fields-panel.admin-mapping .mapped-action-row{display:grid}
+.fields-panel.admin-mapping .mapped-action-row button{width:100%;min-width:0;padding:10px 7px;font-size:11px;white-space:nowrap}
+.fields-panel.admin-mapping .mapped-fields-card .field-list{padding-top:12px}
+.fields-panel.admin-mapping .mapped-fields-card .empty-fields{border:1px dashed #e1e2ec;border-radius:9px;background:#fafaff;padding:20px 8px}
+.fields-panel:not(.admin-mapping) .mapped-action-row{display:none}
