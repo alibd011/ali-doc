@@ -13,9 +13,11 @@ $('signupForm').onsubmit=e=>{e.preventDefault();const name=$('signupName').value
 $('forgotBtn').onclick=()=>toast('Password reset will be enabled with cloud authentication.');
 function logout(){state.user=null;localStorage.removeItem('aliDoc.session');$('accountMenu').classList.add('hidden');$('appView').classList.add('hidden');$('authView').classList.remove('hidden');$('loginPassword').value='';auth(false)}
 $('logoutBtn').onclick=logout;
-$('accountBtn').onclick=e=>{e.stopPropagation();$('accountMenu').classList.toggle('hidden')};
-$('accountMenu').onclick=e=>e.stopPropagation();
-document.addEventListener('click',()=> $('accountMenu').classList.add('hidden'));
+const accountBtn=$('accountBtn'), accountMenu=$('accountMenu');
+accountBtn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const opening=accountMenu.classList.contains('hidden');accountMenu.classList.toggle('hidden',!opening);accountBtn.setAttribute('aria-expanded',String(opening));});
+accountMenu.addEventListener('click',e=>e.stopPropagation());
+document.addEventListener('click',()=>{accountMenu.classList.add('hidden');accountBtn.setAttribute('aria-expanded','false')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){accountMenu.classList.add('hidden');accountBtn.setAttribute('aria-expanded','false')}});
 $('adminNav').onclick=$('openAdminHero').onclick=()=>{if(state.role!=='admin')return toast('Admin access required.');show('adminPage')};
 $('homeBrand').onclick=e=>{e.preventDefault();show('homePage')};
 document.querySelectorAll('[data-page="home"]').forEach(b=>b.onclick=()=>show('homePage'));
