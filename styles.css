@@ -213,3 +213,9 @@
 .fields-panel.admin-mapping .mapped-field-editor-host:not(:empty){display:block;margin:10px 12px 12px;padding:10px;border:1px solid #e5e4f3;border-radius:10px;background:#fafaff}
 .fields-panel.admin-mapping .mapped-field-editor-host .mapped-field-editor{margin:0;padding:0;border:0;background:transparent}
 .fields-panel.admin-mapping>#fieldList{margin-top:2px}
+
+
+/* Saved mapped fields are a distinct section after the main card. */
+.saved-fields-heading{display:none}
+.fields-panel.admin-mapping .saved-fields-heading{display:block;margin:4px 0 0;padding:11px 12px 2px;color:#50566b;font-size:12px;font-weight:800;letter-spacing:.02em}
+.fields-panel.admin-mapping>#fieldList{margin-top:0;padding-top:7px}
