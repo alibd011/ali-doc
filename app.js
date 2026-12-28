@@ -114,7 +114,7 @@ async function detectFieldTextStyle(field){
   }catch(err){console.warn('Field font detection unavailable:',err)}
   field.fontFamily=field.fontFamily||'Helvetica';field.fontSize=field.fontSize||10;field.fontAutoDetected=false;return false;
 }
-function renderFields(){const list=$('fieldList');list.innerHTML='';$('mappedFieldEditor')?.replaceChildren();$('fieldCount').textContent=state.fields.length+' boxes';if(!state.fields.length){list.innerHTML='<div class="empty-fields">No fields configured yet.</div>';return}
+function renderFields(){const list=$('fieldList');$('appView')?.classList.toggle('admin-field-footer',state.mode==='admin');list.innerHTML='';$('mappedFieldEditor')?.replaceChildren();$('fieldCount').textContent=state.fields.length+' boxes';if(!state.fields.length){list.innerHTML='<div class="empty-fields">No fields configured yet.</div>';return}
 if(state.mode==='admin'){
 state.fields.forEach((f,index)=>{
  const wrap=document.createElement('div');wrap.className='field-control mapped-field-item';
