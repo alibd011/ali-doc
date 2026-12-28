@@ -11,7 +11,11 @@ $('switchAuth').onclick=()=>auth($('signupForm').classList.contains('hidden'));
 $('loginForm').onsubmit=e=>{e.preventDefault();const email=$('loginEmail').value.trim().toLowerCase(),pass=$('loginPassword').value;const u=users().find(x=>x.email===email&&x.pass===pass);if(!u){toast('Email or password is incorrect.');return}enter(u)};
 $('signupForm').onsubmit=e=>{e.preventDefault();const name=$('signupName').value.trim(),email=$('signupEmail').value.trim().toLowerCase(),pass=$('signupPassword').value;if(pass!==$('signupConfirm').value){toast('Passwords do not match.');return}const all=users();if(all.some(x=>x.email===email)){toast('An account already exists with this email.');return}all.push({name,email,pass});localStorage.setItem(USERS,JSON.stringify(all));toast('Account created. Please sign in.');$('loginEmail').value=email;auth(false)};
 $('forgotBtn').onclick=()=>toast('Password reset will be enabled with cloud authentication.');
-function logout(){state.user=null;localStorage.removeItem('aliDoc.session');$('accountMenu').classList.add('hidden');$('appView').classList.add('hidden');$('authView').classList.remove('hidden');$('loginPassword').value='';auth(false)}\n$('logoutBtn').onclick=logout;\n$('accountBtn').onclick=e=>{e.stopPropagation();$('accountMenu').classList.toggle('hidden')};\n$('accountMenu').onclick=e=>e.stopPropagation();\ndocument.addEventListener('click',()=> $('accountMenu').classList.add('hidden'));
+function logout(){state.user=null;localStorage.removeItem('aliDoc.session');$('accountMenu').classList.add('hidden');$('appView').classList.add('hidden');$('authView').classList.remove('hidden');$('loginPassword').value='';auth(false)}
+$('logoutBtn').onclick=logout;
+$('accountBtn').onclick=e=>{e.stopPropagation();$('accountMenu').classList.toggle('hidden')};
+$('accountMenu').onclick=e=>e.stopPropagation();
+document.addEventListener('click',()=> $('accountMenu').classList.add('hidden'));
 $('adminNav').onclick=$('openAdminHero').onclick=()=>{if(state.role!=='admin')return toast('Admin access required.');show('adminPage')};
 $('homeBrand').onclick=e=>{e.preventDefault();show('homePage')};
 document.querySelectorAll('[data-page="home"]').forEach(b=>b.onclick=()=>show('homePage'));
