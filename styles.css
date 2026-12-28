@@ -100,3 +100,14 @@
 .field-control.mapped-field-item input,.field-control.mapped-field-item select{min-width:0}
 @media(min-width:901px){.fields-panel{display:flex;flex-direction:column;gap:0}.fields-panel.admin-mapping .mapped-fields-card{flex:1 1 0;min-height:0}.fields-panel.admin-mapping .mapped-fields-card .field-list{flex:1 1 auto}.mapping-tools{margin-top:10px;flex:0 0 auto}}
 @media(max-width:900px){.fields-panel.admin-mapping .mapped-fields-card{max-height:440px}.fields-panel.admin-mapping .mapped-fields-card .field-list{max-height:350px}.fields-panel.admin-mapping .admin-meta-panel{margin-bottom:12px}}
+
+/* Keep admin save action reachable even when the mapped-field list is long. */
+.fields-panel.admin-mapping{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.fields-panel.admin-mapping .mapped-fields-card{flex:0 0 auto;min-height:190px;max-height:42vh}
+.fields-panel.admin-mapping .mapped-fields-card .field-list{flex:1 1 auto;max-height:calc(42vh - 70px)}
+.fields-panel.admin-mapping .mapping-tools{display:grid;flex:0 0 auto;margin-top:10px;padding-bottom:4px}
+@media(max-width:900px){
+  .fields-panel.admin-mapping{overflow-y:visible;max-height:none}
+  .fields-panel.admin-mapping .mapped-fields-card{max-height:440px}
+  .fields-panel.admin-mapping .mapped-fields-card .field-list{max-height:350px}
+}
