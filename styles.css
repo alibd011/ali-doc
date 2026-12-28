@@ -139,3 +139,17 @@
 .fields-panel.admin-mapping .empty-fields{margin:12px;border:1px dashed #dcdbea;border-radius:10px;background:#fafaff;color:#858ba0;padding:25px 12px;font-size:11px;line-height:1.5}
 .fields-panel.admin-mapping .mapping-tools{border-top:0;padding-top:8px}
 @media(max-width:900px){.fields-panel.admin-mapping .mapped-fields-card{max-height:460px}.fields-panel.admin-mapping .mapped-fields-card .field-list{max-height:370px}}
+
+
+/* Admin mapped fields: no nested box scrolling; new field, ordered list, then publish. */
+.fields-panel.admin-mapping{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;gap:12px}
+.fields-panel.admin-mapping .mapped-fields-card{flex:0 0 auto;min-height:0;max-height:none;overflow:visible}
+.fields-panel.admin-mapping .mapped-fields-card .field-list{flex:0 0 auto;min-height:0;max-height:none;overflow:visible;overscroll-behavior:auto;padding:10px 12px 14px}
+.fields-panel.admin-mapping .mapped-fields-card .mapped-add-field{display:block;margin:12px 12px 0;width:calc(100% - 24px)}
+.fields-panel:not(.admin-mapping) .mapped-add-field{display:none}
+.fields-panel.admin-mapping .mapping-tools{display:grid;flex:0 0 auto;margin-top:0;padding-top:12px}
+@media(max-width:900px){
+ .fields-panel.admin-mapping{overflow:visible;max-height:none}
+ .fields-panel.admin-mapping .mapped-fields-card{max-height:none}
+ .fields-panel.admin-mapping .mapped-fields-card .field-list{max-height:none;overflow:visible}
+}
