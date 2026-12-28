@@ -61,3 +61,5 @@
 .country-top-select{max-width:170px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);padding:9px 28px 9px 10px;font-size:11px;outline:none}
 .country-top-select:focus,.editor-template-meta select:focus{border-color:#9289ef;box-shadow:0 0 0 3px #6256d915}
 @media(max-width:650px){.top-actions{gap:7px}.country-top-label{display:none}.country-top-select{max-width:125px;padding:8px 22px 8px 7px;font-size:10px}}
+
+.pdf-advanced-tools{display:flex;gap:7px;flex-wrap:wrap;padding:8px 12px;background:#fff;border-bottom:1px solid var(--line)}.pdf-advanced-tools button{font-size:12px;padding:7px 10px}.pdf-advanced-tools:empty{display:none}
