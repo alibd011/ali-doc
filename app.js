@@ -117,6 +117,7 @@ async function detectFieldTextStyle(field){
 function renderFields(){const list=$('fieldList');list.innerHTML='';$('mappedFieldEditor')?.replaceChildren();$('fieldCount').textContent=state.fields.length+' boxes';if(!state.fields.length){list.innerHTML='<div class="empty-fields">No fields configured yet.</div>';return}
 if(state.mode==='admin'){
 state.fields.forEach((f,index)=>{
+ if(f.id===state.editingFieldId)return;
  const wrap=document.createElement('div');wrap.className='field-control mapped-field-item';
  const head=document.createElement('div');head.className='mapped-field-summary';
  const order=document.createElement('span');order.className='field-order';order.textContent=String(index+1);
