@@ -52,3 +52,6 @@
 .manual-object.manual-replace.selected{background:#fff!important;border:1px solid #6256d9!important;box-shadow:none!important;}
 .manual-object.manual-replace .manual-resize{display:none;}
 .manual-object.manual-replace.selected .manual-resize{display:block;background:#6256d9;border-color:#fff;}
+
+/* Easier precision resizing for small mapped fields. */
+.resize-handle{width:12px;height:12px;right:-6px;bottom:-6px;touch-action:none;}
