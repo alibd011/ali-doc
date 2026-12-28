@@ -111,3 +111,9 @@
   .fields-panel.admin-mapping .mapped-fields-card{max-height:440px}
   .fields-panel.admin-mapping .mapped-fields-card .field-list{max-height:350px}
 }
+
+/* Document title with a compact details edit pencil. */
+.editor-document-name{display:flex;align-items:center;gap:8px;min-width:0}
+.editor-document-name h1{margin:0}
+.document-edit-icon{width:30px;height:30px;flex:0 0 30px;display:inline-grid;place-items:center;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--purple);font-size:16px;cursor:pointer}
+.document-edit-icon:hover{background:#f2f0ff;border-color:#b8b1f5}
