@@ -29,3 +29,14 @@
 .manual-object.manual-erase{background:#fff;border:1px dashed #d65d5d}
 .manual-resize{position:absolute;right:-5px;bottom:-5px;width:10px;height:10px;border-radius:2px;background:#d18a30;border:1px solid #fff;cursor:nwse-resize}
 .manual-drawing{position:absolute;z-index:8;border:1px dashed #d18a30;background:#d18a3022;pointer-events:none}
+
+/* Direct PDF text selection/editing layer */
+.pdf-page-wrap{isolation:isolate}
+.text-hit-layer{position:absolute;inset:0;z-index:2;pointer-events:none}
+.text-hit{position:absolute;display:block;overflow:hidden;white-space:pre;line-height:1;opacity:0;color:transparent;pointer-events:auto;cursor:text;user-select:none}
+.text-hit:hover{opacity:.28;background:#8b83e7;outline:1px solid #6256d9}
+.field-overlay{z-index:4}
+.manual-object{z-index:5}
+.editor-template-meta{font-size:11px;font-weight:650;color:#41495c;display:grid;gap:6px}
+.editor-template-meta input,.editor-template-meta select{width:100%;border:1px solid #e1e4ed;background:#fff;border-radius:8px;padding:9px;font-size:12px}
+.upload-direct-note{padding:12px;border-radius:9px;background:#f0efff;color:#6256d9;font-size:11px;line-height:1.5}
