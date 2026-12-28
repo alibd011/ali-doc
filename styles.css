@@ -189,3 +189,20 @@
  .fields-panel.admin-mapping .mapped-fields-card .field-list{display:none;max-height:none}
  .fields-panel.admin-mapping>#fieldList,.fields-panel.admin-mapping .field-list{max-height:none;overflow:visible}
 }
+
+
+/* Compact Mapped Fields list: one numbered name row, edit/delete controls; settings only on Edit. */
+.fields-panel.admin-mapping>#fieldList{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;align-content:start}
+.fields-panel.admin-mapping .field-control.mapped-field-item{display:block;width:100%;padding:0;border:1px solid #e7e8f0;border-radius:9px;background:#fff;box-shadow:none}
+.mapped-field-summary{display:flex;align-items:center;gap:9px;min-height:43px;padding:6px 8px}
+.mapped-field-name{flex:1;min-width:0;font-size:12px;font-weight:650;color:#30384b;overflow-wrap:anywhere}
+.mapped-field-actions{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+.mapped-field-actions button{width:29px;height:29px;display:grid;place-items:center;padding:0;border:1px solid #e5e6ef;border-radius:7px;background:#fff;font-size:15px;cursor:pointer}
+.mapped-field-actions .mapped-field-edit{color:#6256d9}
+.mapped-field-actions .mapped-field-delete{color:#c34f58}
+.mapped-field-actions button:hover{background:#f5f4ff;border-color:#c9c4f4}
+.mapped-field-editor{display:grid;gap:7px;margin:0 8px 9px;padding:10px;border-top:1px solid #eeeef4;background:#fafaff;border-radius:0 0 7px 7px}
+.mapped-field-editor>label{font-size:10px;font-weight:700;color:#555d70}
+.mapped-field-editor input:not([type=checkbox]),.mapped-field-editor select{width:100%;min-width:0;min-height:34px;padding:7px 9px;border:1px solid #e1e3ec;border-radius:7px;background:#fff;font-size:11px}
+.mapped-style-toggle{display:flex;align-items:center;gap:8px;font-size:11px!important}
+.mapped-editor-done{justify-self:end;padding:6px 12px;font-size:11px}
