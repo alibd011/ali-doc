@@ -206,3 +206,10 @@
 .mapped-field-editor input:not([type=checkbox]),.mapped-field-editor select{width:100%;min-width:0;min-height:34px;padding:7px 9px;border:1px solid #e1e3ec;border-radius:7px;background:#fff;font-size:11px}
 .mapped-style-toggle{display:flex;align-items:center;gap:8px;font-size:11px!important}
 .mapped-editor-done{justify-self:end;padding:6px 12px;font-size:11px}
+
+
+/* Active mapped-field settings stay inside the main card; numbered fields stay below it. */
+.fields-panel.admin-mapping .mapped-field-editor-host:empty{display:none}
+.fields-panel.admin-mapping .mapped-field-editor-host:not(:empty){display:block;margin:10px 12px 12px;padding:10px;border:1px solid #e5e4f3;border-radius:10px;background:#fafaff}
+.fields-panel.admin-mapping .mapped-field-editor-host .mapped-field-editor{margin:0;padding:0;border:0;background:transparent}
+.fields-panel.admin-mapping>#fieldList{margin-top:2px}
