@@ -10,3 +10,9 @@
 .account-menu-divider{height:1px;background:var(--line);margin:5px 2px}
 .account-logout{display:flex;align-items:center;gap:10px;padding:11px 10px;margin:4px 0 0;font-size:12px}
 .logout-icon{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:#fff0f0;font-size:14px}
+
+/* Account trigger uses a crisp outline user icon; keep its existing round button. */
+.avatar-btn{width:38px;height:38px;padding:0;display:grid;place-items:center;cursor:pointer;position:relative;z-index:32}
+.avatar-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.account-wrap{position:relative;z-index:31}
+.account-menu{z-index:40}
