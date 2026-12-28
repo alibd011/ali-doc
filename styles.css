@@ -63,3 +63,24 @@
 @media(max-width:650px){.top-actions{gap:7px}.country-top-label{display:none}.country-top-select{max-width:125px;padding:8px 22px 8px 7px;font-size:10px}}
 
 .pdf-advanced-tools{display:flex;gap:7px;flex-wrap:wrap;padding:8px 12px;background:#fff;border-bottom:1px solid var(--line)}.pdf-advanced-tools button{font-size:12px;padding:7px 10px}.pdf-advanced-tools:empty{display:none}
+
+/* Keep the admin field sidebar beside the PDF; scroll only the field list. */
+@media (min-width: 901px){
+  .editor-layout{align-items:start}
+  .fields-panel{
+    position:sticky;
+    top:16px;
+    height:calc(100vh - 112px);
+    max-height:calc(100vh - 112px);
+    min-height:0;
+    overflow:hidden;
+  }
+  .field-list{
+    flex:1 1 auto;
+    min-height:0;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    padding:14px 5px 14px 0;
+  }
+  .mapping-tools,.random-tools{flex:0 0 auto}
+}
