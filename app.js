@@ -26,7 +26,8 @@ accountBtn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();c
 accountMenu.addEventListener('click',e=>e.stopPropagation());
 document.addEventListener('click',()=>{accountMenu.classList.add('hidden');accountBtn.setAttribute('aria-expanded','false')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){accountMenu.classList.add('hidden');accountBtn.setAttribute('aria-expanded','false')}});
-$('adminNav').onclick=$('openAdminHero').onclick=()=>{if(state.role!=='admin')return toast('Admin access required.');show('adminPage')};
+$('adminNav').onclick=()=>{if(state.role!=='admin')return toast('Admin access required.');show('adminPage')};
+$('openAdminHero').onclick=()=>{if(state.role!=='admin')return toast('Admin access required.');show('adminPage');$('pdfUpload').click()};
 $('homeBrand').onclick=e=>{e.preventDefault();show('homePage')};
 document.querySelectorAll('[data-page="home"]').forEach(b=>b.onclick=()=>show('homePage'));
 state.templates=read(STORE,{templates:[]}).templates||[];
