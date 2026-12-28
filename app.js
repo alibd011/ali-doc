@@ -117,7 +117,6 @@ async function detectFieldTextStyle(field){
 function renderFields(){const list=$('fieldList');list.innerHTML='';$('mappedFieldEditor')?.replaceChildren();$('fieldCount').textContent=state.fields.length+' boxes';if(!state.fields.length){list.innerHTML='<div class="empty-fields">No fields configured yet.</div>';return}
 if(state.mode==='admin'){
 state.fields.forEach((f,index)=>{
- if(f.id===state.editingFieldId)return;
  const wrap=document.createElement('div');wrap.className='field-control mapped-field-item';
  const head=document.createElement('div');head.className='mapped-field-summary';
  const order=document.createElement('span');order.className='field-order';order.textContent=String(index+1);
@@ -151,7 +150,7 @@ state.fields.forEach((f,index)=>{
   const done=document.createElement('button');done.type='button';done.className='quiet-btn mapped-editor-done';done.textContent='Done';done.onclick=()=>{state.editingFieldId=null;renderFields();drawBoxes()};body.append(done);
   $('mappedFieldEditor').replaceChildren(body);
  }
- list.append(wrap);
+ if(f.id!==state.editingFieldId)list.append(wrap);
 });return}
 const groups=new Map();state.fields.forEach(f=>{const key=f.inputKey?'group:'+f.inputKey:'field:'+f.id;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(f)});groups.forEach(items=>{const f=items[0],wrap=document.createElement('div');wrap.className='field-control';const lab=document.createElement('label');lab.textContent=f.name+(items.length>1?' · '+items.length+' PDF boxes':'');wrap.append(lab);let input;const update=value=>{items.forEach(item=>item.value=value);drawBoxes()};if(f.type==='Checkbox'){const textInput=document.createElement('input');textInput.type='text';textInput.value=f.textValue!==undefined?f.textValue:(f.defaultText||'');textInput.placeholder='Edit default text';textInput.oninput=()=>items.forEach(item=>{item.textValue=textInput.value});wrap.append(textInput)}else if(f.type==='Dropdown'){input=document.createElement('select');(f.options||[]).forEach(v=>{const o=document.createElement('option');o.textContent=v;o.value=v;input.append(o)});input.value=f.value||'';input.onchange=()=>update(input.value)}else{input=document.createElement('input');input.type=f.type==='Number'?'number':f.type==='Date'?'date':'text';input.value=f.value||'';input.placeholder='Enter '+f.name.toLowerCase();input.oninput=()=>update(input.value)}if(f.type!=='Checkbox')wrap.append(input);if(items.length>1){const hint=document.createElement('small');hint.textContent='এই একটি ইনপুটের মান '+items.length+'টি PDF box-এ বসবে।';wrap.append(hint)}list.append(wrap)})}
 
