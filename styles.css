@@ -311,3 +311,146 @@
     animation: none !important;
   }
 }
+
+
+/* Hosttier-inspired visual refresh: presentation only; existing app controls and workflows stay intact. */
+:root{
+  --ink:#14233b;
+  --muted:#69788d;
+  --line:#e4eaf0;
+  --purple:#087f78;
+  --pale:#e8f6f3;
+  --white:#fff;
+}
+body{background:#f5f8fa;color:#14233b}
+.topbar{
+  position:sticky;top:0;z-index:50;height:82px;
+  background:#fff;border-bottom:1px solid #e6edf1;
+  box-shadow:0 5px 24px rgba(16,39,61,.045);
+  padding:0 clamp(20px,6vw,92px)
+}
+.brand{gap:13px}
+.brand-mark{
+  width:44px;height:44px;border-radius:13px;
+  background:linear-gradient(145deg,#0c9b8e,#075c65);
+  box-shadow:0 8px 20px rgba(8,127,120,.2)
+}
+.brand b{font-size:20px;color:#14233b}
+.brand small{color:#748397}
+.top-actions{gap:14px}
+.country-top-select,.quiet-btn{
+  border-color:#dce6e9;border-radius:9px
+}
+.primary-btn{
+  background:linear-gradient(135deg,#07988b,#08736f);
+  box-shadow:0 7px 18px rgba(8,127,120,.18);
+  border-radius:9px
+}
+.primary-btn:hover{background:#075f5d}
+.secondary-btn{background:#e8f6f3;color:#08756f;border-color:#ccebe5}
+.text-button,.back-link{color:#087f78}
+.avatar-btn{background:#e8f6f3;color:#08756f}
+.workspace{
+  max-width:1360px;padding:38px clamp(18px,5.5vw,78px) 72px;
+  min-height:calc(100vh - 150px)
+}
+/* Hosttier-style landing hero, retaining the original home-page copy and admin action. */
+#homePage .welcome-row{
+  position:relative;isolation:isolate;overflow:hidden;
+  min-height:320px;margin:0 0 48px;padding:52px clamp(26px,5vw,64px);
+  border:1px solid #123e50;border-radius:22px;
+  background:linear-gradient(118deg,#10243d 0%,#123b50 56%,#08766f 100%);
+  box-shadow:0 18px 45px rgba(15,48,68,.13)
+}
+#homePage .welcome-row:before{
+  content:"";position:absolute;z-index:-1;width:390px;height:390px;
+  right:5%;top:-190px;border-radius:50%;
+  border:1px solid rgba(172,239,221,.22);
+  box-shadow:0 0 0 35px rgba(172,239,221,.045),0 0 0 75px rgba(172,239,221,.035)
+}
+#homePage .welcome-row:after{
+  content:"PDF";position:absolute;z-index:-1;right:12%;bottom:-34px;
+  width:180px;height:225px;border-radius:15px 15px 8px 8px;
+  display:flex;align-items:flex-start;justify-content:center;padding-top:35px;
+  color:rgba(255,255,255,.9);font-size:38px;font-weight:850;letter-spacing:3px;
+  background:linear-gradient(160deg,rgba(255,255,255,.19),rgba(255,255,255,.055));
+  border:1px solid rgba(255,255,255,.25);transform:rotate(8deg);
+  box-shadow:0 18px 50px rgba(0,0,0,.16)
+}
+#homePage .welcome-row>div{max-width:650px}
+#homePage .welcome-row .eyebrow{color:#8ce0d2}
+#homePage .welcome-row h1{
+  max-width:650px;color:#fff;font-size:clamp(34px,4vw,52px);
+  line-height:1.12;letter-spacing:-1.8px;margin:14px 0 13px
+}
+#homePage .welcome-row h1 em{color:#9ce7d4}
+#homePage .welcome-row p{
+  max-width:530px;color:#d0e0e7;font-size:14px;line-height:1.8
+}
+#homePage #openAdminHero{
+  align-self:flex-end;position:relative;z-index:2;
+  background:#b8ed8b;color:#183b35;box-shadow:none;
+  padding:13px 19px;border-radius:9px;white-space:nowrap
+}
+#homePage .section-head{margin-bottom:22px}
+#homePage .section-head h2{font-size:23px;color:#142b43;letter-spacing:-.6px}
+#homePage .section-head p{font-size:12px;color:#718195}
+#homePage .search-wrap{
+  border:1px solid #dce7e9;border-radius:10px;
+  box-shadow:0 4px 14px rgba(16,39,61,.035)
+}
+#homePage .template-grid{gap:20px}
+#homePage .template-card{
+  border:1px solid #e1e9ec;border-radius:15px;padding:22px;
+  box-shadow:0 5px 20px rgba(20,45,63,.035);
+  transition:transform .2s,box-shadow .2s,border-color .2s
+}
+#homePage .template-card:hover{
+  transform:translateY(-4px);border-color:#b9ddd7;
+  box-shadow:0 15px 32px rgba(20,75,75,.09)
+}
+#homePage .template-symbol{
+  width:48px;height:52px;border-radius:12px;
+  color:#087f78;background:linear-gradient(145deg,#e5f7f2,#d7efeb)
+}
+#homePage .template-card h3{font-size:15px;color:#1a3047}
+#homePage .template-card p{color:#718195;line-height:1.6}
+#homePage .template-card button{border-radius:9px}
+#homePage .privacy-strip{
+  margin-top:30px;background:#eaf6f3;border:1px solid #d6ece6;
+  border-radius:13px;color:#08756f;padding:18px 20px
+}
+#homePage .privacy-strip p{color:#5f7f7b}
+#homePage .empty-state{
+  border:1px dashed #cbdcde;border-radius:16px;background:#fff
+}
+.app-footer{
+  min-height:76px;background:#10243b;border-top:0;
+  padding:22px clamp(20px,6vw,92px);
+  color:#c0d0d9;font-size:11px
+}
+.app-footer span:first-child{color:#fff;font-size:13px}
+.app-footer .footer-tagline{color:#b9cbd4}
+@media(max-width:760px){
+  .topbar{height:auto;min-height:72px;padding:12px 16px;gap:10px}
+  .top-actions{gap:7px;flex-wrap:wrap;justify-content:flex-end}
+  .user-label{display:none}
+  .workspace{padding:24px 15px 46px}
+  #homePage .welcome-row{min-height:285px;padding:34px 24px;margin-bottom:35px}
+  #homePage .welcome-row:after{right:4%;opacity:.55;width:125px;height:165px;font-size:27px}
+  #homePage .welcome-row h1{font-size:35px;max-width:90%}
+  #homePage .welcome-row p{max-width:85%;font-size:12px}
+  #homePage .welcome-row{align-items:flex-start;flex-direction:column;gap:20px}
+  #homePage #openAdminHero{align-self:flex-start}
+  #homePage .section-head{align-items:flex-start;flex-direction:column}
+  #homePage .template-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  #homePage .template-card{padding:15px}
+  .app-footer{padding:19px 16px}
+}
+@media(max-width:430px){
+  #homePage .template-grid{grid-template-columns:1fr}
+  .brand small{display:none}
+  .brand b{font-size:17px}
+  .brand-mark{width:39px;height:39px}
+  .country-top-select{max-width:108px}
+}
