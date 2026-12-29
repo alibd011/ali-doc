@@ -279,3 +279,35 @@
 .fields-panel.admin-mapping .saved-fields-card #savedFieldList .mapped-field-actions{display:flex;align-items:center;gap:5px}
 .fields-panel.admin-mapping .saved-fields-card #savedFieldList .mapped-field-actions button{width:27px;height:27px;display:grid;place-items:center;padding:0;border:1px solid #e5e6ef;border-radius:7px;background:#fff;font-size:14px;cursor:pointer}
 .fields-panel.admin-mapping .saved-fields-card #savedFieldList .empty-fields{display:none}
+
+
+/* Subtle hero tagline motion — gentle entrance and a soft animated accent. */
+@keyframes aliDocHeroEnter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes aliDocTaglineShimmer {
+  0%, 100% { background-position: 100% 50%; }
+  50% { background-position: 0% 50%; }
+}
+.welcome-row h1 {
+  animation: aliDocHeroEnter .75s cubic-bezier(.2,.7,.2,1) both;
+}
+.welcome-row h1 em {
+  display: inline-block;
+  background: linear-gradient(100deg, #6256d9 0%, #9a91f5 42%, #6256d9 72%, #8176e8 100%);
+  background-size: 220% 100%;
+  background-position: 100% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: aliDocTaglineShimmer 5.5s ease-in-out 0.8s infinite;
+}
+.welcome-row p {
+  animation: aliDocHeroEnter .8s ease .16s both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .welcome-row h1, .welcome-row p, .welcome-row h1 em {
+    animation: none !important;
+  }
+}
