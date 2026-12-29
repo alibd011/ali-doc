@@ -790,73 +790,28 @@ body{background:#f5f8fa;color:#14233b}
 #homePage .privacy-strip{display:none!important}
 
 
-/* Compact home layout: on short template lists, keep the footer in the first viewport. */
-#appView{min-height:100vh;min-height:100svh}
-#appView.home-compact{display:flex;flex-direction:column}
-#appView.home-compact .workspace{flex:1 0 auto;display:flex;flex-direction:column;padding-bottom:0}
-#appView.home-compact #homePage{display:flex;flex-direction:column;flex:1 0 auto}
-#appView.home-compact .home-footer-spacer{
-  display:block;flex:1 0 22px;min-height:22px;position:relative;overflow:hidden;
-  margin:14px 0 0;border-radius:16px 16px 0 0;
-  background:linear-gradient(100deg,rgba(199,235,220,.06),rgba(118,202,176,.22),rgba(199,235,220,.06));
+
+/* Footer placement: pin to viewport bottom only when home content is shorter than the screen. */
+#appView{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+#appView .workspace{flex:1 0 auto;min-height:0}
+#appView:has(#homePage:not(.hidden)) .workspace{display:flex;flex-direction:column;padding-bottom:0}
+#appView #homePage{display:flex;flex-direction:column;flex:1 0 auto}
+#appView .home-footer-spacer{
+  display:block;flex:1 0 0;min-height:0;position:relative;overflow:hidden;
+  margin-top:18px;border-radius:15px 15px 0 0;
+  background:linear-gradient(100deg,rgba(199,235,220,.025),rgba(118,202,176,.15),rgba(199,235,220,.025));
 }
-#appView.home-compact .home-footer-spacer:before,
-#appView.home-compact .home-footer-spacer:after{
+#appView .home-footer-spacer:before,#appView .home-footer-spacer:after{
   content:"";position:absolute;inset:0;pointer-events:none;
   background-image:radial-gradient(circle,rgba(255,255,255,.95) 0 2px,transparent 3px),radial-gradient(circle,rgba(255,255,255,.7) 0 1.5px,transparent 2.5px);
   background-size:78px 46px,113px 61px;background-position:0 0,35px 18px;
   animation:aliFooterFloat 13s linear infinite;
 }
-#appView.home-compact .home-footer-spacer:after{opacity:.55;transform:translateX(25px);animation-duration:19s;animation-direction:reverse}
+#appView .home-footer-spacer:after{opacity:.55;transform:translateX(25px);animation-duration:19s;animation-direction:reverse}
 @keyframes aliFooterFloat{from{background-position:0 -46px,35px -61px}to{background-position:40px 92px,0 122px}}
-#appView.home-compact #homePage .welcome-row{
-  min-height:clamp(190px,25vh,270px);padding:clamp(24px,3vw,40px) clamp(22px,4vw,54px);
-  margin-bottom:clamp(18px,2.2vh,28px);border-radius:20px
-}
-#appView.home-compact #homePage .welcome-row h1{font-size:clamp(30px,3.6vw,46px);margin:9px 0}
-#appView.home-compact #homePage .welcome-row p{font-size:13px;line-height:1.55}
-#appView.home-compact #homePage .welcome-row:after{width:145px;height:185px;right:9%;bottom:-30px;font-size:30px}
-#appView.home-compact #homePage .section-head{margin-bottom:12px;padding:10px 14px}
-#appView.home-compact #homePage .section-head h2{font-size:21px}
-#appView.home-compact #homePage .section-head p{font-size:12px}
-#appView.home-compact #homePage .search-wrap{padding:0 10px}
-#appView.home-compact #homePage .search-wrap input{padding:8px 0;font-size:13px}
-#appView.home-compact #homePage .template-grid{padding:12px;gap:12px;border-radius:14px}
-#appView.home-compact #homePage .template-card{min-height:145px;padding:15px}
-#appView.home-compact #homePage .template-symbol{width:40px;height:42px;font-size:21px;margin-bottom:10px}
-#appView.home-compact #homePage .template-card h3{font-size:14px;margin-bottom:5px}
-#appView.home-compact #homePage .template-card p{font-size:11px;margin-bottom:10px}
-#appView.home-compact #homePage .template-card button{min-height:34px;font-size:11px}
-#appView:not(.home-compact) .home-footer-spacer{display:none}
+/* The footer remains in normal document flow when templates make the page taller than the viewport. */
+#appView:not(:has(#homePage:not(.hidden))) .home-footer-spacer{display:none}
 @media(max-width:760px){
-  #appView.home-compact .workspace{padding:14px 12px 0}
-  #appView.home-compact #homePage .welcome-row{min-height:clamp(155px,22vh,205px);padding:22px 18px;margin-bottom:14px}
-  #appView.home-compact #homePage .welcome-row h1{font-size:clamp(26px,6.4vw,36px);max-width:88%}
-  #appView.home-compact #homePage .welcome-row p{font-size:11px;max-width:88%}
-  #appView.home-compact #homePage .welcome-row .eyebrow{font-size:9px}
-  #appView.home-compact #homePage .welcome-row:after{width:85px;height:115px;right:2%;bottom:-20px;font-size:19px}
-  #appView.home-compact #homePage .section-head{gap:9px;padding:9px 10px}
-  #appView.home-compact #homePage .section-head h2{font-size:18px}
-  #appView.home-compact #homePage .section-head p{font-size:10px}
-  #appView.home-compact #homePage .search-wrap{min-height:34px}
-  #appView.home-compact #homePage .search-wrap input{font-size:12px}
-  #appView.home-compact #homePage .template-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:9px;gap:9px}
-  #appView.home-compact #homePage .template-card{min-height:125px;padding:11px}
-  #appView.home-compact #homePage .template-symbol{width:34px;height:36px;font-size:18px;margin-bottom:7px}
-  #appView.home-compact #homePage .template-card h3{font-size:12px}
-  #appView.home-compact #homePage .template-card p{font-size:10px;margin-bottom:7px}
-  #appView.home-compact #homePage .template-card button{min-height:30px;padding:7px;font-size:10px}
-  #appView.home-compact .home-footer-spacer{margin-top:8px;min-height:18px}
-  #appView.home-compact .ali-footer-main{padding:20px 16px 16px;gap:17px 13px}
-  #appView.home-compact .ali-footer-brand strong{font-size:19px}
-  #appView.home-compact .ali-footer-logo{width:40px;height:40px;flex-basis:40px;font-size:23px}
-  #appView.home-compact .ali-footer-about p,#appView.home-compact .ali-footer-connect p{font-size:11px;line-height:1.5;margin-top:10px}
-  #appView.home-compact .ali-footer-links,.home-compact .ali-footer-connect{gap:8px}
-  #appView.home-compact .ali-footer-links h3,#appView.home-compact .ali-footer-connect h3{font-size:12px;margin:0 0 3px}
-  #appView.home-compact .ali-footer-links a{font-size:11px}
-  #appView.home-compact .ali-footer-social{width:32px;height:32px}
-  #appView.home-compact .ali-footer-bottom{padding:10px 16px;font-size:9px}
-}
-@media(max-width:420px){
-  #appView.home-compact #homePage .template-grid{grid-template-columns:1fr}
+  #appView:has(#homePage:not(.hidden)) .workspace{padding:22px 15px 0}
+  #appView .home-footer-spacer{margin-top:12px}
 }
