@@ -815,3 +815,17 @@ body{background:#f5f8fa;color:#14233b}
   #appView:has(#homePage:not(.hidden)) .workspace{padding:22px 15px 0}
   #appView .home-footer-spacer{margin-top:12px}
 }
+
+/* Legal and support information pages */
+#appView .info-page{width:min(1120px,100%);margin:0 auto;padding:34px 0 64px;min-height:55vh}
+#appView .info-card{margin-top:24px;padding:clamp(24px,4vw,48px);border:1px solid #dce8e5;border-radius:22px;background:linear-gradient(145deg,#fff,#f3faf7);box-shadow:0 12px 36px rgba(29,65,57,.07)}
+#appView .info-card h1{margin:10px 0 24px;color:#182b40;font-size:clamp(30px,4vw,42px)}
+#appView .info-content{color:#526579;font-size:15px;line-height:1.85;max-width:850px}
+#appView .info-content h2{margin:25px 0 8px;color:#20364a;font-size:19px}
+#appView .info-content p{margin:0 0 14px}
+#appView .info-content li{margin:6px 0}
+.ali-footer-main{grid-template-columns:1.35fr repeat(4,minmax(0,1fr));gap:30px}
+.ali-footer-links a,.ali-footer-connect a{color:#cbd4e8;text-decoration:none;font-size:13px;transition:color .2s,transform .2s}
+.ali-footer-links a:hover,.ali-footer-connect a:hover{color:#a9f0d6;transform:translateX(3px)}
+@media(max-width:1000px){.ali-footer-main{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){#appView .info-page{padding:24px 0 42px}.ali-footer-main{grid-template-columns:repeat(2,minmax(0,1fr))}}
