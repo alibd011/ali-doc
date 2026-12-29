@@ -635,3 +635,54 @@ body{background:#f5f8fa;color:#14233b}
 @media(max-width:760px){
   #homePage:before,#homePage:after{background-size:480px 520px}
 }
+
+
+/* Replace dot-like particles with recognizable falling snowflake glyphs. */
+#homePage:before,#homePage:after{
+  position:fixed;inset:-28px 0 0;z-index:8;
+  width:auto;height:auto;overflow:visible;
+  background:none!important;
+  color:rgba(255,255,255,.96);
+  pointer-events:none;
+  font-family:Arial,sans-serif;
+  text-shadow:
+    9vw 13vh 0 rgba(255,255,255,.92),
+    19vw 39vh 0 rgba(232,249,255,.94),
+    31vw 7vh 0 rgba(255,255,255,.88),
+    43vw 58vh 0 rgba(255,255,255,.92),
+    56vw 23vh 0 rgba(228,248,255,.92),
+    68vw 73vh 0 rgba(255,255,255,.9),
+    79vw 34vh 0 rgba(255,255,255,.94),
+    91vw 62vh 0 rgba(229,248,255,.9);
+  content:"❄";
+  font-size:22px;
+  line-height:1;
+  opacity:.9;
+  animation:aliDocRealSnow 15s linear infinite;
+}
+#homePage:after{
+  content:"❅";
+  font-size:15px;
+  opacity:.72;
+  text-shadow:
+    14vw 28vh 0 rgba(255,255,255,.9),
+    27vw 66vh 0 rgba(230,248,255,.9),
+    39vw 17vh 0 rgba(255,255,255,.88),
+    52vw 48vh 0 rgba(255,255,255,.9),
+    64vw 9vh 0 rgba(230,248,255,.88),
+    76vw 57vh 0 rgba(255,255,255,.9),
+    88vw 25vh 0 rgba(255,255,255,.88);
+  animation-duration:21s;
+  animation-delay:-9s;
+}
+@keyframes aliDocRealSnow{
+  from{transform:translate3d(0,-8vh,0) rotate(0deg)}
+  to{transform:translate3d(5vw,112vh,0) rotate(220deg)}
+}
+@media(max-width:760px){
+  #homePage:before{font-size:18px}
+  #homePage:after{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  #homePage:before,#homePage:after{animation:none!important}
+}
