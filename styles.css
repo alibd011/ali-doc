@@ -470,7 +470,7 @@ body{background:#f5f8fa;color:#14233b}
 }
 #homePage .template-grid:before,
 #homePage .template-grid:after{
-  content:"";position:absolute;inset:-100px 0 0;z-index:-1;
+  content:"";position:absolute;inset:-100px 0 0;z-index:0;
   pointer-events:none;opacity:.62;
   background-image:
     radial-gradient(3px 3px at 8% 12%,#fff 98%,transparent),
