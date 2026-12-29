@@ -766,3 +766,19 @@ body{background:#f5f8fa;color:#14233b}
 .ali-footer-bottom{border-top:1px solid #34445a;padding:18px clamp(22px,5vw,76px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#8fa3b9;font-size:11px}
 @media(max-width:850px){.ali-footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px;padding-top:42px}}
 @media(max-width:520px){.ali-footer-main{grid-template-columns:1fr 1fr;gap:28px 18px;padding:34px 20px}.ali-footer-about{grid-column:1/-1;max-width:100%}.ali-footer-brand strong{font-size:22px}.ali-footer-bottom{padding:16px 20px;flex-direction:column}}
+
+
+/* Footer brand visibility and colors aligned with the site's purple header and teal home hero. */
+.app-footer.ali-footer{background:linear-gradient(125deg,#182044 0%,#25265a 48%,#174c55 100%);color:#e8edf8;border-top:1px solid rgba(153,151,255,.25)}
+.ali-footer-logo{flex:0 0 48px;position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:linear-gradient(145deg,#766bea,#5045c5);color:#fff;font-size:27px;font-weight:800;line-height:1;box-shadow:0 7px 18px rgba(118,107,234,.35)}
+.ali-footer-logo>span{position:absolute;right:7px;top:5px;color:#e6dfff;font-size:11px;line-height:1}
+.ali-footer-brand{gap:13px;min-height:48px}
+.ali-footer-brand strong{color:#fff}
+.ali-footer-brand small{color:#c3c9e3}
+.ali-footer-about p,.ali-footer-connect p{color:#c2cce0}
+.ali-footer-links h3,.ali-footer-connect h3{color:#fff}
+.ali-footer-links a{color:#cbd4e8}
+.ali-footer-links a:hover{color:#a9f0d6}
+.ali-footer-social{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.12)}
+.ali-footer-social span{color:#a9f0d6}
+.ali-footer-bottom{border-top-color:rgba(220,226,255,.2);color:#b2bfd5}
