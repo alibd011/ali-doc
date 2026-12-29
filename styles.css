@@ -829,3 +829,33 @@ body{background:#f5f8fa;color:#14233b}
 .ali-footer-links a:hover,.ali-footer-connect a:hover{color:#a9f0d6;transform:translateX(3px)}
 @media(max-width:1000px){.ali-footer-main{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){#appView .info-page{padding:24px 0 42px}.ali-footer-main{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Improve header readability on narrow screens and phone desktop-mode layouts. */
+.topbar{font-size:14px}
+.brand b{font-size:22px;letter-spacing:-.35px}
+.brand small{font-size:12px}
+.top-actions .quiet-btn,.top-actions .secondary-btn,.top-actions .primary-btn{font-size:13px;padding:10px 14px}
+.country-top-label{font-size:12px}
+.country-top-select{font-size:13px;padding:10px 30px 10px 11px}
+.user-label{font-size:13px}
+@media(max-width:760px){
+  .topbar{min-height:76px;padding:12px 14px;gap:12px}
+  .brand{gap:10px}
+  .brand b{font-size:20px}
+  .brand small{display:block;font-size:11px}
+  .brand-mark{width:42px;height:42px;font-size:23px}
+  .top-actions{gap:8px}
+  .top-actions .quiet-btn,.top-actions .secondary-btn,.top-actions .primary-btn{font-size:12px;padding:9px 11px}
+  .country-top-label{font-size:11px}
+  .country-top-select{max-width:132px;font-size:12px;padding:9px 24px 9px 9px}
+}
+@media(max-width:420px){
+  .topbar{padding:10px 11px}
+  .brand b{font-size:18px}
+  .brand small{font-size:10px}
+  .brand-mark{width:39px;height:39px}
+  .top-actions{gap:6px}
+  .top-actions .quiet-btn,.top-actions .secondary-btn,.top-actions .primary-btn{font-size:11px;padding:8px 9px}
+  .country-top-select{max-width:116px;font-size:11px}
+}
