@@ -782,3 +782,9 @@ body{background:#f5f8fa;color:#14233b}
 .ali-footer-social{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.12)}
 .ali-footer-social span{color:#a9f0d6}
 .ali-footer-bottom{border-top-color:rgba(220,226,255,.2);color:#b2bfd5}
+
+
+/* Keep the footer directly after the actual page content; remove forced blank space. */
+#appView .workspace{min-height:0}
+#appView:has(#homePage:not(.hidden)) .workspace{padding-bottom:24px}
+#homePage .privacy-strip{display:none!important}
