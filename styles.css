@@ -496,3 +496,114 @@ body{background:#f5f8fa;color:#14233b}
   #homePage .section-head{padding:15px}
   #homePage .template-grid{padding:12px}
 }
+
+
+/* Full-home landing refresh: wider, larger sections and snowfall across the entire homepage. */
+#appView:has(#homePage:not(.hidden)) .workspace{
+  width:100%;max-width:none;margin:0;
+  padding:clamp(28px,4vw,64px) clamp(20px,5.2vw,88px) 84px;
+}
+#homePage{
+  position:relative;isolation:isolate;
+  width:100%;
+}
+#homePage>*{position:relative;z-index:1}
+#homePage:before,#homePage:after{
+  content:"";position:absolute;inset:0;z-index:8;
+  display:block;pointer-events:none;opacity:.88;
+  background-image:
+    radial-gradient(circle at 4% 6%,#fff 0 3px,transparent 4px),
+    radial-gradient(circle at 14% 32%,#dff8ff 0 2px,transparent 3px),
+    radial-gradient(circle at 25% 14%,#fff 0 3px,transparent 4px),
+    radial-gradient(circle at 37% 48%,#fff 0 2px,transparent 3px),
+    radial-gradient(circle at 48% 20%,#e5fbff 0 3px,transparent 4px),
+    radial-gradient(circle at 61% 39%,#fff 0 3px,transparent 4px),
+    radial-gradient(circle at 73% 9%,#fff 0 2px,transparent 3px),
+    radial-gradient(circle at 86% 29%,#e5fbff 0 3px,transparent 4px),
+    radial-gradient(circle at 96% 52%,#fff 0 2px,transparent 3px);
+  background-size:260px 230px;
+  animation:aliDocWholeHomeSnow 11s linear infinite;
+}
+#homePage:after{
+  opacity:.72;background-size:185px 175px;
+  animation-duration:16s;animation-delay:-7s;
+}
+@keyframes aliDocWholeHomeSnow{
+  from{background-position:0 -240px}
+  to{background-position:85px 900px}
+}
+/* Remove the old template-only snow: the new snowfall now spans every home section. */
+#homePage .template-grid:before,#homePage .template-grid:after{display:none!important}
+#homePage .welcome-row{
+  min-height:clamp(370px,34vw,470px);
+  padding:clamp(48px,6vw,86px) clamp(32px,6vw,88px);
+  margin-bottom:clamp(48px,5vw,76px);
+  border-radius:28px;
+}
+#homePage .welcome-row>div{max-width:760px}
+#homePage .welcome-row h1{
+  max-width:780px;font-size:clamp(44px,5.1vw,70px);
+  line-height:1.08;letter-spacing:-2.2px;margin:20px 0 18px;
+}
+#homePage .welcome-row p{max-width:640px;font-size:clamp(16px,1.25vw,19px);line-height:1.85}
+#homePage .welcome-row .eyebrow{font-size:13px;letter-spacing:.14em}
+#homePage .welcome-row:after{
+  width:clamp(190px,19vw,270px);height:clamp(245px,24vw,340px);
+  right:12%;bottom:-42px;font-size:clamp(40px,4vw,58px);
+}
+#homePage .section-head{
+  margin-bottom:28px;gap:24px;align-items:center;
+}
+#homePage .section-head h2{font-size:clamp(27px,2.5vw,36px);letter-spacing:-.8px}
+#homePage .section-head p{font-size:15px;line-height:1.6}
+#homePage .search-wrap{min-width:min(360px,100%);padding:5px 14px}
+#homePage .search-wrap input{width:100%;min-width:220px;font-size:15px;padding:13px 0}
+#homePage .template-grid{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));
+  gap:24px;padding:28px;border-radius:20px;
+  border:1px solid #d7ece5;background:linear-gradient(145deg,#edf8f4,#e5f3ef);
+}
+#homePage .template-card{
+  min-height:230px;padding:30px;border-radius:18px;
+  display:flex;flex-direction:column;align-items:flex-start;
+}
+#homePage .template-symbol{width:60px;height:64px;font-size:28px;margin-bottom:22px}
+#homePage .template-card h3{font-size:19px;line-height:1.35;margin-bottom:9px}
+#homePage .template-card p{font-size:14px;line-height:1.7;margin-bottom:22px}
+#homePage .template-card button{margin-top:auto;min-height:46px;font-size:14px}
+#homePage .privacy-strip{
+  margin-top:38px;padding:25px 30px;border-radius:16px;gap:18px;
+}
+#homePage .privacy-strip>span{font-size:30px}
+#homePage .privacy-strip b{font-size:16px}
+#homePage .privacy-strip p{font-size:14px;line-height:1.7}
+#homePage .empty-state{padding:76px 24px;border-radius:18px}
+#homePage .empty-icon{font-size:38px}
+#homePage .empty-state h3{font-size:20px}
+#homePage .empty-state p{font-size:15px}
+@media(max-width:760px){
+  #appView:has(#homePage:not(.hidden)) .workspace{padding:22px 15px 48px}
+  #homePage .welcome-row{min-height:340px;padding:36px 25px;margin-bottom:38px;border-radius:20px}
+  #homePage .welcome-row h1{font-size:clamp(36px,8vw,48px);max-width:100%}
+  #homePage .welcome-row p{font-size:14px;max-width:92%}
+  #homePage .welcome-row:after{right:2%;opacity:.35;width:115px;height:155px;font-size:24px}
+  #homePage .section-head{align-items:stretch;gap:16px}
+  #homePage .section-head h2{font-size:25px}
+  #homePage .section-head p{font-size:13px}
+  #homePage .search-wrap{width:100%;min-width:0}
+  #homePage .search-wrap input{min-width:0;font-size:14px}
+  #homePage .template-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:13px}
+  #homePage .template-card{min-height:205px;padding:17px}
+  #homePage .template-symbol{width:48px;height:52px;font-size:23px;margin-bottom:15px}
+  #homePage .template-card h3{font-size:15px}
+  #homePage .template-card p{font-size:12px}
+  #homePage .template-card button{min-height:40px;font-size:12px}
+  #homePage .privacy-strip{padding:18px;margin-top:24px}
+}
+@media(max-width:420px){
+  #homePage .template-grid{grid-template-columns:1fr}
+  #homePage .template-card{min-height:185px}
+}
+@media(prefers-reduced-motion:reduce){
+  #homePage:before,#homePage:after{animation:none!important}
+}
