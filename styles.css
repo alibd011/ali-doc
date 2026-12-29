@@ -454,3 +454,48 @@ body{background:#f5f8fa;color:#14233b}
   .brand-mark{width:39px;height:39px}
   .country-top-select{max-width:108px}
 }
+
+
+/* Document templates: soft mint section with a subtle falling-snow ambience. */
+#homePage .section-head{
+  background:linear-gradient(110deg,#e7f6f1 0%,#f2faf7 58%,#e3f3ee 100%);
+  border:1px solid #d7ece5;border-radius:14px;
+  padding:19px 21px;margin-bottom:0
+}
+#homePage .template-grid{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:20px;border-radius:0 0 15px 15px;
+  border:1px solid #d7ece5;border-top:0;
+  background:linear-gradient(145deg,#edf8f4,#e5f3ef)
+}
+#homePage .template-grid:before,
+#homePage .template-grid:after{
+  content:"";position:absolute;inset:-100px 0 0;z-index:-1;
+  pointer-events:none;opacity:.62;
+  background-image:
+    radial-gradient(3px 3px at 8% 12%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 22% 36%,#fff 98%,transparent),
+    radial-gradient(3px 3px at 39% 18%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 54% 48%,#fff 98%,transparent),
+    radial-gradient(3px 3px at 71% 23%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 88% 42%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 96% 9%,#fff 98%,transparent);
+  background-size:260px 220px;
+  animation:aliDocSnowFall 13s linear infinite
+}
+#homePage .template-grid:after{
+  opacity:.38;background-size:190px 175px;
+  animation-duration:19s;animation-delay:-7s;transform:translateY(-35px)
+}
+#homePage .template-grid>*{position:relative;z-index:1}
+@keyframes aliDocSnowFall{
+  from{background-position:0 -180px}
+  to{background-position:35px 420px}
+}
+@media(prefers-reduced-motion:reduce){
+  #homePage .template-grid:before,#homePage .template-grid:after{animation:none}
+}
+@media(max-width:760px){
+  #homePage .section-head{padding:15px}
+  #homePage .template-grid{padding:12px}
+}
