@@ -693,31 +693,37 @@ body{background:#f5f8fa;color:#14233b}
   position:fixed;inset:-12vh 0 0;
   content:"❄";
   color:rgba(255,255,255,.78);
-  font-size:18px;
+  font-size:23px;
   line-height:1;
   text-shadow:
-    8vw 12vh 0 rgba(255,255,255,.76),
-    22vw 36vh 0 rgba(236,249,255,.72),
-    36vw 4vh 0 rgba(255,255,255,.78),
-    49vw 52vh 0 rgba(236,249,255,.72),
-    63vw 21vh 0 rgba(255,255,255,.76),
-    77vw 65vh 0 rgba(236,249,255,.72),
-    91vw 32vh 0 rgba(255,255,255,.76);
-  opacity:.62;
+    8vw 12vh 0 rgba(255,255,255,.82),
+    22vw 36vh 0 rgba(236,249,255,.78),
+    36vw 4vh 0 rgba(255,255,255,.84),
+    49vw 52vh 0 rgba(236,249,255,.78),
+    63vw 21vh 0 rgba(255,255,255,.82),
+    77vw 65vh 0 rgba(236,249,255,.78),
+    91vw 32vh 0 rgba(255,255,255,.82),
+    5vw 78vh 0 rgba(236,249,255,.76),
+    29vw 88vh 0 rgba(255,255,255,.8),
+    56vw 76vh 0 rgba(236,249,255,.78),
+    83vw 92vh 0 rgba(255,255,255,.8);
+  opacity:.72;
   animation:aliDocSoftVerticalSnow 32s linear infinite;
   will-change:transform;
 }
 #homePage:after{
   content:"❅";
-  font-size:13px;
-  opacity:.48;
+  font-size:18px;
+  opacity:.58;
   text-shadow:
-    15vw 28vh 0 rgba(255,255,255,.7),
-    31vw 70vh 0 rgba(235,249,255,.68),
-    46vw 14vh 0 rgba(255,255,255,.7),
-    60vw 44vh 0 rgba(235,249,255,.68),
-    74vw 8vh 0 rgba(255,255,255,.7),
-    88vw 58vh 0 rgba(235,249,255,.68);
+    15vw 28vh 0 rgba(255,255,255,.76),
+    31vw 70vh 0 rgba(235,249,255,.74),
+    46vw 14vh 0 rgba(255,255,255,.76),
+    60vw 44vh 0 rgba(235,249,255,.74),
+    74vw 8vh 0 rgba(255,255,255,.76),
+    88vw 58vh 0 rgba(235,249,255,.74),
+    19vw 94vh 0 rgba(255,255,255,.72),
+    69vw 84vh 0 rgba(235,249,255,.72);
   animation-duration:41s;
   animation-delay:-19s;
 }
@@ -727,8 +733,8 @@ body{background:#f5f8fa;color:#14233b}
   100%{transform:translate3d(0,112vh,0) rotate(70deg)}
 }
 @media(max-width:760px){
-  #homePage:before{font-size:16px}
-  #homePage:after{font-size:12px}
+  #homePage:before{font-size:20px}
+  #homePage:after{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){
   #homePage:before,#homePage:after{animation:none!important}
