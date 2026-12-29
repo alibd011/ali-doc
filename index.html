@@ -70,7 +70,11 @@
           <div class="pdf-stage"><div class="pdf-toolbar"><div class="page-control"><button id="prevPage" class="icon-btn">‹</button><span>Page <b id="pageNum">1</b> of <b id="pageTotal">1</b></span><button id="nextPage" class="icon-btn">›</button></div><span class="pdf-hint" id="pdfHint">PDF preview · original document stays PDF</span></div><div id="pdfViewport" class="pdf-viewport"><div id="pdfPageWrap" class="pdf-page-wrap"><canvas id="pdfCanvas"></canvas><div id="textHitLayer" class="text-hit-layer"></div><div id="fieldOverlay" class="field-overlay"></div></div></div></div>
         </div>
       </section>
-    </main>
+          <section id="infoPage" class="info-page hidden">
+        <button class="back-link" type="button" id="infoBack">← Back to Home</button>
+        <div class="info-card"><span class="eyebrow">ALI DOC INFORMATION</span><h1 id="infoTitle">Information</h1><div id="infoContent" class="info-content"></div></div>
+      </section>
+</main>
     <footer class="app-footer ali-footer">
   <div class="ali-footer-main">
     <div class="ali-footer-about">
