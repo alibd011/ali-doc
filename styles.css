@@ -686,3 +686,50 @@ body{background:#f5f8fa;color:#14233b}
 @media(prefers-reduced-motion:reduce){
   #homePage:before,#homePage:after{animation:none!important}
 }
+
+
+/* Gentle, continuous vertical snowfall: slow descent with only a tiny side drift. */
+#homePage:before,#homePage:after{
+  position:fixed;inset:-12vh 0 0;
+  content:"❄";
+  color:rgba(255,255,255,.78);
+  font-size:18px;
+  line-height:1;
+  text-shadow:
+    8vw 12vh 0 rgba(255,255,255,.76),
+    22vw 36vh 0 rgba(236,249,255,.72),
+    36vw 4vh 0 rgba(255,255,255,.78),
+    49vw 52vh 0 rgba(236,249,255,.72),
+    63vw 21vh 0 rgba(255,255,255,.76),
+    77vw 65vh 0 rgba(236,249,255,.72),
+    91vw 32vh 0 rgba(255,255,255,.76);
+  opacity:.62;
+  animation:aliDocSoftVerticalSnow 32s linear infinite;
+  will-change:transform;
+}
+#homePage:after{
+  content:"❅";
+  font-size:13px;
+  opacity:.48;
+  text-shadow:
+    15vw 28vh 0 rgba(255,255,255,.7),
+    31vw 70vh 0 rgba(235,249,255,.68),
+    46vw 14vh 0 rgba(255,255,255,.7),
+    60vw 44vh 0 rgba(235,249,255,.68),
+    74vw 8vh 0 rgba(255,255,255,.7),
+    88vw 58vh 0 rgba(235,249,255,.68);
+  animation-duration:41s;
+  animation-delay:-19s;
+}
+@keyframes aliDocSoftVerticalSnow{
+  0%{transform:translate3d(0,-4vh,0) rotate(0deg)}
+  50%{transform:translate3d(1vw,52vh,0) rotate(35deg)}
+  100%{transform:translate3d(0,112vh,0) rotate(70deg)}
+}
+@media(max-width:760px){
+  #homePage:before{font-size:16px}
+  #homePage:after{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  #homePage:before,#homePage:after{animation:none!important}
+}
