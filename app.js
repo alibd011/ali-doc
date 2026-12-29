@@ -42,7 +42,7 @@ faq:{title:'Frequently Asked Questions',html:`<h2>How do I create a document?</h
 document.querySelectorAll('[data-info]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();const page=infoPages[link.dataset.info];if(!page)return;$('infoTitle').textContent=page.title;$('infoContent').innerHTML=page.html;show('infoPage');window.scrollTo({top:0,behavior:'smooth'})}));
 document.querySelectorAll('[data-footer-home]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();show('homePage');window.scrollTo({top:0,behavior:'smooth'})}));
 document.querySelectorAll('[data-footer-editor]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();if(!state.active){toast('Choose a document template first.');show('homePage');return}show('editorPage');window.scrollTo({top:0,behavior:'smooth'})}));
-document.querySelectorAll('[data-footer-account]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();accountMenu.classList.remove('hidden');accountBtn.setAttribute('aria-expanded','true');accountBtn.scrollIntoView({behavior:'smooth',block:'center'})}));
+document.querySelectorAll('[data-footer-account]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();accountMenu.classList.remove('hidden');accountBtn.setAttribute('aria-expanded','true');accountBtn.scrollIntoView({behavior:'smooth',block:'center'})}));
 $('infoBack').onclick=()=>{show('homePage');window.scrollTo({top:0,behavior:'smooth'})};
 $('footerHomeBrand').onclick=e=>{e.preventDefault();show('homePage');window.scrollTo({top:0,behavior:'smooth'})};
 \nstate.templates=read(STORE,{templates:[]}).templates||[];
