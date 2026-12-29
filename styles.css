@@ -607,3 +607,31 @@ body{background:#f5f8fa;color:#14233b}
 @media(prefers-reduced-motion:reduce){
   #homePage:before,#homePage:after{animation:none!important}
 }
+
+
+/* Snowfall tuning: fewer, larger flakes across the homepage. */
+#homePage:before,#homePage:after{
+  background-image:
+    radial-gradient(circle at 12% 8%,rgba(255,255,255,.98) 0 5px,transparent 6px),
+    radial-gradient(circle at 48% 42%,rgba(226,249,255,.96) 0 4px,transparent 5px),
+    radial-gradient(circle at 82% 18%,rgba(255,255,255,.98) 0 6px,transparent 7px);
+  background-size:620px 570px;
+  opacity:.9;
+  animation:aliDocWholeHomeSnow 17s linear infinite;
+}
+#homePage:after{
+  background-image:
+    radial-gradient(circle at 28% 22%,rgba(255,255,255,.92) 0 4px,transparent 5px),
+    radial-gradient(circle at 72% 68%,rgba(221,247,255,.9) 0 5px,transparent 6px);
+  background-size:790px 690px;
+  opacity:.72;
+  animation-duration:23s;
+  animation-delay:-11s;
+}
+@keyframes aliDocWholeHomeSnow{
+  from{background-position:0 -600px}
+  to{background-position:110px 1100px}
+}
+@media(max-width:760px){
+  #homePage:before,#homePage:after{background-size:480px 520px}
+}
