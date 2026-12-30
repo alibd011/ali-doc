@@ -947,3 +947,34 @@ body{background:#f5f8fa;color:#14233b}
 @media(max-width:460px){
   #homePage .template-grid{grid-template-columns:1fr!important}
 }
+
+
+/* Reduce the homepage hero banner to roughly half its original height. */
+#homePage .welcome-row{
+  height:235px!important;
+  min-height:235px!important;
+  max-height:235px!important;
+  padding:24px 42px!important;
+  margin-bottom:18px!important;
+}
+#homePage .welcome-row h1{
+  font-size:clamp(30px,3.2vw,44px)!important;
+  line-height:1.05!important;
+  margin:9px 0!important;
+}
+#homePage .welcome-row p{
+  font-size:14px!important;
+  line-height:1.45!important;
+}
+#homePage .welcome-row .eyebrow{font-size:11px!important}
+#homePage .welcome-row:after{
+  width:145px!important;height:190px!important;right:12%!important;bottom:-18px!important;
+}
+@media(max-width:700px){
+  #homePage .welcome-row{
+    height:210px!important;min-height:210px!important;max-height:210px!important;
+    padding:20px!important;
+  }
+  #homePage .welcome-row h1{font-size:clamp(27px,6vw,36px)!important}
+  #homePage .welcome-row:after{width:110px!important;height:150px!important}
+}
