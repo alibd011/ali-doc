@@ -1001,3 +1001,16 @@ body{background:#f5f8fa;color:#14233b}
   line-height:1.3!important;
 }
 #homePage .section-head{margin-bottom:8px!important}
+
+
+/* Final compact sizing for Document templates heading and subtitle. */
+#homePage .section-head h2{
+  font-size:12px!important;
+  line-height:1.1!important;
+  letter-spacing:-.2px!important;
+}
+#homePage .section-head p{
+  font-size:8px!important;
+  line-height:1.2!important;
+}
+#homePage .section-head{margin-bottom:6px!important;gap:8px!important}
