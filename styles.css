@@ -1031,3 +1031,69 @@ body{background:#f5f8fa;color:#14233b}
 
 
 /* Fixed comfortable editor UI scale; keep the PDF itself at true 100% scale. */
+
+/* Lock the editor chrome in place; only the PDF canvas may grow or shrink. */
+#editorPage .editor-layout{
+  height:calc(100vh - 190px);
+  min-height:520px;
+  max-height:calc(100vh - 190px);
+  align-items:stretch;
+  overflow:hidden;
+}
+#editorPage .fields-panel{
+  height:100%;
+  min-height:0;
+  max-height:100%;
+  overflow:hidden;
+}
+#editorPage .pdf-stage{
+  height:100%;
+  min-height:0;
+  max-height:100%;
+  overflow:hidden;
+}
+#editorPage .pdf-toolbar{
+  flex:0 0 48px;
+  height:48px;
+  position:relative;
+  z-index:2;
+}
+#editorPage #pdfViewport{
+  flex:1 1 0;
+  min-height:0;
+  height:0;
+  overflow:auto;
+  overscroll-behavior:contain;
+  align-items:flex-start;
+}
+#editorPage #pdfPageWrap{
+  flex:0 0 auto;
+}
+@media(max-width:900px){
+  #editorPage .editor-layout{
+    height:calc(100vh - 205px);
+    min-height:480px;
+    max-height:calc(100vh - 205px);
+  }
+}
+@media(max-width:650px){
+  #editorPage .editor-layout{
+    height:auto;
+    max-height:none;
+    min-height:0;
+    overflow:visible;
+  }
+  #editorPage .fields-panel{
+    height:auto;
+    max-height:none;
+  }
+  #editorPage .pdf-stage{
+    height:65vh;
+    min-height:420px;
+    max-height:65vh;
+  }
+  #editorPage #pdfViewport{
+    height:0;
+    min-height:0;
+  }
+}
