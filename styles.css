@@ -1097,3 +1097,75 @@ body{background:#f5f8fa;color:#14233b}
     min-height:0;
   }
 }
+
+
+/* Final isolation: PDF dimensions must never participate in editor layout sizing. */
+#editorPage .editor-top{
+  position:sticky;
+  top:0;
+  z-index:15;
+  min-height:54px;
+  background:#f7f8fc;
+  padding:7px 0;
+}
+#editorPage .editor-layout{
+  display:grid;
+  grid-template-columns:330px minmax(0,1fr);
+  width:100%;
+  min-width:0;
+  height:calc(100vh - 190px);
+  min-height:520px;
+  max-height:calc(100vh - 190px);
+  overflow:hidden;
+  align-items:stretch;
+}
+#editorPage .fields-panel,
+#editorPage .pdf-stage{
+  min-width:0;
+  min-height:0;
+  height:100%;
+  max-height:100%;
+}
+#editorPage .pdf-stage{display:flex;flex-direction:column}
+#editorPage .pdf-toolbar{flex:0 0 48px;height:48px}
+#editorPage #pdfViewport{
+  display:block;
+  position:relative;
+  flex:1 1 0;
+  width:100%;
+  min-width:0;
+  min-height:0;
+  height:0;
+  overflow:auto;
+  contain:strict;
+  overscroll-behavior:contain;
+}
+#editorPage #pdfPageWrap{
+  display:block;
+  position:relative;
+  flex:none;
+  margin:0 auto;
+}
+#editorPage #pdfCanvas{display:block;max-width:none}
+@media(max-width:900px){
+  #editorPage .editor-layout{
+    grid-template-columns:280px minmax(0,1fr);
+    height:calc(100vh - 205px);
+    min-height:480px;
+    max-height:calc(100vh - 205px);
+  }
+}
+@media(max-width:650px){
+  #editorPage .editor-top{position:relative;top:auto}
+  #editorPage .editor-layout{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    height:auto;
+    min-height:0;
+    max-height:none;
+    overflow:visible;
+  }
+  #editorPage .fields-panel{height:auto;max-height:none}
+  #editorPage .pdf-stage{height:65vh;min-height:420px;max-height:65vh}
+  #editorPage #pdfViewport{height:0;min-height:0}
+}
