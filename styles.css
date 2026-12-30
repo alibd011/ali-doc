@@ -905,3 +905,45 @@ body{background:#f5f8fa;color:#14233b}
   #homePage .welcome-row h1{font-size:clamp(34px,8vw,44px)}
   #homePage .template-grid{grid-template-columns:1fr}
 }
+
+
+/* Strong first-fold layout override: expose document cards without scrolling. */
+#appView:has(#homePage:not(.hidden)) .workspace{
+  padding-top:28px!important;
+}
+#homeView #homePage .welcome-row,
+#homePage .welcome-row{
+  height:300px!important;
+  min-height:300px!important;
+  max-height:300px!important;
+  padding:32px 52px!important;
+  margin:0 0 20px!important;
+  overflow:hidden;
+}
+#homePage .welcome-row h1{
+  font-size:clamp(38px,4vw,54px)!important;
+  line-height:1.04!important;
+  margin:12px 0!important;
+}
+#homePage .welcome-row p{font-size:15px!important;line-height:1.5!important}
+#homePage .welcome-row:after{
+  width:190px!important;height:245px!important;bottom:-24px!important;right:11%!important;
+}
+#homePage .section-head{margin:0 0 12px!important}
+#homePage .template-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:16px!important;padding:16px!important;
+}
+#homePage .template-card{min-height:170px!important;padding:18px!important}
+#homePage .template-symbol{width:44px!important;height:46px!important;margin-bottom:12px!important}
+#homePage .template-card h3{font-size:15px!important}
+#homePage .template-card p{font-size:12px!important;margin-bottom:12px!important}
+#homePage .template-card button{min-height:36px!important}
+@media(max-width:700px){
+  #appView:has(#homePage:not(.hidden)) .workspace{padding-top:18px!important}
+  #homePage .welcome-row{height:260px!important;min-height:260px!important;max-height:260px!important;padding:24px 20px!important}
+  #homePage .template-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:460px){
+  #homePage .template-grid{grid-template-columns:1fr!important}
+}
