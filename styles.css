@@ -1027,3 +1027,10 @@ body{background:#f5f8fa;color:#14233b}
   .topbar .header-search-wrap input{font-size:11px}
   .topbar .country-top-label,.topbar .country-top-select{display:none}
 }
+
+
+/* Keep the editor interface at the comfortable 124% scale independently
+   from the PDF canvas zoom controls. */
+@media (min-width:901px){
+  #editorPage{zoom:1.24}
+}
