@@ -1199,3 +1199,16 @@ body{background:#f5f8fa;color:#14233b}
   }
   #editorPage .editor-layout{grid-template-columns:320px minmax(0,1fr);column-gap:18px}
 }
+
+
+/* Restore normal page scroll and allow wheel scrolling to pass through PDF viewport edges. */
+#editorPage .editor-layout{overflow:visible!important}
+#editorPage #pdfViewport{
+  overscroll-behavior:auto!important;
+  contain:none!important;
+  touch-action:pan-x pan-y;
+}
+#editorPage .pdf-stage{overflow:hidden}
+@media(min-width:651px){
+  #editorPage .editor-top{position:relative!important;top:auto!important}
+}
