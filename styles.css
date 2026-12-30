@@ -978,3 +978,13 @@ body{background:#f5f8fa;color:#14233b}
   #homePage .welcome-row h1{font-size:clamp(27px,6vw,36px)!important}
   #homePage .welcome-row:after{width:110px!important;height:150px!important}
 }
+
+
+/* Compact the Document templates heading to free more first-screen space. */
+#homePage .section-head h2{
+  font-size:clamp(17px,1.45vw,21px)!important;
+  line-height:1.2!important;
+  letter-spacing:-.35px!important;
+}
+#homePage .section-head p{font-size:11px!important;line-height:1.4!important}
+#homePage .section-head{margin-bottom:10px!important}
