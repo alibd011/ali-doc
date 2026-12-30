@@ -1031,5 +1031,3 @@ body{background:#f5f8fa;color:#14233b}
 
 
 /* Fixed comfortable editor UI scale; keep the PDF itself at true 100% scale. */
-#editorPage{zoom:1.2}
-#editorPage .pdf-stage{zoom:.8333333333}
