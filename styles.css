@@ -1169,3 +1169,33 @@ body{background:#f5f8fa;color:#14233b}
   #editorPage .pdf-stage{height:65vh;min-height:420px;max-height:65vh}
   #editorPage #pdfViewport{height:0;min-height:0}
 }
+
+
+/* Give the PDF editor the full desktop workspace; keep the site header and home page unchanged. */
+@media(min-width:901px){
+  #appView .workspace:has(#editorPage:not(.hidden)){
+    width:100%;
+    max-width:none;
+    margin-left:0;
+    margin-right:0;
+    padding-left:14px!important;
+    padding-right:14px!important;
+    padding-top:18px!important;
+  }
+  #editorPage{width:100%;max-width:none;min-width:0}
+  #editorPage .editor-top{width:100%;max-width:none}
+  #editorPage .editor-layout{
+    width:100%;
+    grid-template-columns:300px minmax(0,1fr);
+    column-gap:14px;
+  }
+  #editorPage .pdf-stage{width:100%;min-width:0}
+  #editorPage #pdfViewport{width:100%;max-width:none}
+}
+@media(min-width:1600px){
+  #appView .workspace:has(#editorPage:not(.hidden)){
+    padding-left:18px!important;
+    padding-right:18px!important;
+  }
+  #editorPage .editor-layout{grid-template-columns:320px minmax(0,1fr);column-gap:18px}
+}
