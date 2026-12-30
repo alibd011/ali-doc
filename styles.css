@@ -865,3 +865,43 @@ body{background:#f5f8fa;color:#14233b}
   .top-actions .quiet-btn,.top-actions .secondary-btn,.top-actions .primary-btn{font-size:11px;padding:8px 9px}
   .country-top-select{max-width:116px;font-size:11px}
 }
+
+
+/* First-screen document visibility: keep the hero compact so the first template row appears above the fold. */
+#homePage .welcome-row{
+  min-height:clamp(250px,24vw,330px);
+  padding:clamp(28px,3.2vw,48px) clamp(28px,5vw,72px);
+  margin-bottom:26px;
+  border-radius:24px;
+}
+#homePage .welcome-row h1{
+  font-size:clamp(40px,4.1vw,58px);
+  line-height:1.06;
+  margin:14px 0 12px;
+}
+#homePage .welcome-row p{font-size:clamp(14px,1.05vw,17px);line-height:1.6}
+#homePage .welcome-row:after{
+  width:clamp(160px,16vw,225px);
+  height:clamp(205px,20vw,280px);
+  right:10%;bottom:-30px;
+}
+#homePage .section-head{margin-bottom:16px;gap:16px}
+#homePage .section-head h2{font-size:clamp(22px,2vw,29px)}
+#homePage .section-head p{font-size:13px}
+#homePage .template-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;padding:20px;border-radius:17px;
+}
+#homePage .template-card{min-height:185px;padding:21px;border-radius:14px}
+#homePage .template-symbol{width:48px;height:52px;font-size:23px;margin-bottom:15px}
+#homePage .template-card h3{font-size:16px;margin-bottom:6px}
+#homePage .template-card p{font-size:12px;line-height:1.55;margin-bottom:14px}
+#homePage .template-card button{min-height:40px;font-size:13px}
+@media(max-width:900px){
+  #homePage .template-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  #homePage .welcome-row{min-height:250px;padding:28px 22px;margin-bottom:22px}
+  #homePage .welcome-row h1{font-size:clamp(34px,8vw,44px)}
+  #homePage .template-grid{grid-template-columns:1fr}
+}
