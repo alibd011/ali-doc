@@ -1212,3 +1212,120 @@ body{background:#f5f8fa;color:#14233b}
 @media(min-width:651px){
   #editorPage .editor-top{position:relative!important;top:auto!important}
 }
+
+
+
+/* Ali Doc soft neumorphism theme — visual-only overrides; no controls or behavior changed. */
+:root{
+  --ink:#17213f;--muted:#758096;--line:#e1e6f2;--purple:#c81767;--pale:#f6ddea;--white:#edf0f8;
+  --ali-bg:#e9edf7;--ali-pink:#c81767;--ali-shadow:9px 9px 22px #cbd2e2,-9px -9px 22px #ffffff;
+  --ali-inset:inset 4px 4px 10px #cbd2e2,inset -4px -4px 10px #ffffff;
+}
+body{background:var(--ali-bg);color:var(--ink)}
+#appView{background:linear-gradient(145deg,#edf0f8,#e7ebf5)}
+.topbar{
+  background:#e9edf7;border:0;box-shadow:0 7px 22px rgba(55,69,105,.08);
+}
+.brand-mark,.ali-footer-logo{
+  background:linear-gradient(145deg,#d51a70,#ad0d58);
+  box-shadow:5px 5px 13px #c8cede,-5px -5px 13px #fff;
+}
+.brand b,.auth-brand b{color:#17213f}
+.workspace{max-width:1440px}
+.auth-shell{background:linear-gradient(145deg,#edf0f8,#e6eaf4)}
+.auth-card,.panel-card,.template-card,.empty-state,.info-card{
+  background:#e9edf7;border:1px solid rgba(255,255,255,.8);
+  box-shadow:var(--ali-shadow);border-radius:22px;
+}
+.auth-card{border-radius:28px}
+.auth-form input,.upload-card input,.upload-card select,.field-control input,.field-control select,.field-control textarea,
+.search-wrap,.country-top-select{
+  background:#e9edf7;border:0;box-shadow:var(--ali-inset);border-radius:13px;color:var(--ink)
+}
+.primary-btn{
+  background:linear-gradient(135deg,#d51a70,#b70d5b);border:0;border-radius:15px;
+  box-shadow:5px 5px 12px #cbd2e2,-5px -5px 12px #fff;color:#fff
+}
+.primary-btn:hover{background:linear-gradient(135deg,#d51a70,#b70d5b);filter:brightness(1.04);transform:translateY(-1px)}
+.secondary-btn,.quiet-btn,.icon-btn,.avatar-btn,.text-button{
+  border:0;border-radius:14px;background:#e9edf7;color:#17213f;
+  box-shadow:5px 5px 12px #cbd2e2,-5px -5px 12px #fff
+}
+.secondary-btn,.text-button{color:var(--ali-pink)}
+.icon-btn{min-width:36px;min-height:34px}
+.template-card{transition:transform .18s,box-shadow .18s}
+.template-card:hover{transform:translateY(-2px);box-shadow:7px 7px 17px #cbd2e2,-7px -7px 17px #fff}
+.template-symbol,.step-number,.help-icon{
+  background:#e9edf7;color:var(--ali-pink);border:0;border-radius:15px;box-shadow:var(--ali-shadow)
+}
+#homePage .welcome-row{
+  background:#e9edf7;border:1px solid rgba(255,255,255,.85);
+  box-shadow:var(--ali-shadow);border-radius:28px;
+}
+#homePage .welcome-row h1 em{color:var(--ali-pink)}
+#homePage .template-grid{
+  background:#e9edf7;border:1px solid rgba(255,255,255,.8);
+  box-shadow:var(--ali-shadow);border-radius:22px
+}
+#homePage .template-card{background:#e9edf7;border:1px solid rgba(255,255,255,.75);box-shadow:var(--ali-shadow)}
+#homePage .template-card button{border-radius:13px}
+#editorPage .editor-top{
+  background:transparent;border:0;border-radius:0;box-shadow:none;padding:10px 2px 16px;
+}
+#editorPage .editor-title h1{color:#17213f;font-size:clamp(20px,1.7vw,27px)}
+#editorPage .editor-actions{gap:10px}
+#editorPage .editor-actions>span,#editorPage .editor-actions select{border-radius:13px}
+#editorPage .editor-layout{
+  grid-template-columns:minmax(230px,285px) minmax(0,1fr);
+  gap:18px;align-items:stretch
+}
+#editorPage .fields-panel,#editorPage .pdf-stage{
+  background:#e9edf7;border:1px solid rgba(255,255,255,.9);
+  border-radius:23px;box-shadow:var(--ali-shadow)
+}
+#editorPage .fields-panel{padding:17px}
+#editorPage .fields-heading{border-bottom:1px solid #d7deed}
+#editorPage .fields-heading h2,#editorPage .admin-meta-heading{color:#17213f}
+#editorPage .field-count{
+  background:#f6ddea;color:#ad0d58;border-radius:20px
+}
+#editorPage .mapped-action-row{gap:9px}
+#editorPage .mapped-action-row button{border-radius:14px}
+#editorPage .field-control input,#editorPage .field-control select{box-shadow:var(--ali-inset)}
+#editorPage .pdf-toolbar{
+  background:#e9edf7;border:0;border-bottom:1px solid #d7deed;
+  border-radius:22px 22px 0 0;padding:0 16px
+}
+#editorPage .pdf-viewport{
+  background:#e2e7f2;border-radius:0 0 22px 22px;
+  box-shadow:var(--ali-inset);padding:12px
+}
+#editorPage .pdf-page-wrap{
+  background:#fff;border-radius:5px;
+  box-shadow:0 8px 25px rgba(28,39,68,.18)
+}
+#editorPage .mapped-box{border-color:#c81767;background:rgba(200,23,103,.10)}
+#editorPage .mapped-box span{color:#a70d56}
+#editorPage .resize-handle{background:#c81767}
+#editorPage .mapping-tools,#editorPage .random-tools{border-top-color:#d7deed}
+#editorPage .admin-meta-panel,#editorPage .mapped-fields-card,#editorPage .saved-fields-card{
+  border-radius:16px
+}
+#editorPage .editor-top .back-link{color:var(--ali-pink)}
+#editorPage .pdf-hint{color:#7d879c}
+.toast{background:#18213e;border-radius:14px}
+.app-footer.ali-footer{
+  background:#e2e7f2;color:#657087;border:0;
+  box-shadow:0 -5px 20px rgba(55,69,105,.06)
+}
+.ali-footer-brand strong,.ali-footer-links h3,.ali-footer-connect h3{color:#17213f}
+.ali-footer-brand small,.ali-footer-about p,.ali-footer-connect p,.ali-footer-links a{color:#68748c}
+.ali-footer-social{background:#e9edf7;color:#c81767;box-shadow:4px 4px 10px #cbd2e2,-4px -4px 10px #fff;border:0}
+@media(max-width:900px){
+  #editorPage .editor-layout{grid-template-columns:260px minmax(0,1fr);gap:13px}
+}
+@media(max-width:650px){
+  #editorPage .editor-layout{grid-template-columns:minmax(0,1fr)}
+  #editorPage .fields-panel,#editorPage .pdf-stage{border-radius:18px}
+  #editorPage .pdf-toolbar{border-radius:18px 18px 0 0}
+}
